@@ -1,0 +1,7 @@
+#Ignore all
+*
+
+#Unginore non binary etc.
+!*.*
+!.*
+!*/
