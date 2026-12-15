@@ -2,89 +2,37 @@
 #include <iostream>
 #include <vector>
 
-void recSum(const std::vector<size_t> &v_coins, std::vector<size_t> &v_used)
-{
-    for
-}
-
 int main()
 {
-    size_t n{1};
-
     // maybe long
-    size_t x{1};
+    size_t size{1};
 
-    std::cin >> n;
-    std::vector<size_t> coins(n, 0);
+    // Get vector size from 1st input.
+    std::cin >> size;
 
-    for (size_t i{0}; i < n; i++)
+    // Init zero vec of size n, which will contain the number of coins
+    // of each value st. coins[i] is the amount of i-valued coins we have.
+    // Organizing the data like this during input processing gives us a better data
+    // structure without having to iterate through or sort the vector later unnecessarily.
+    std::vector<size_t> coins(size, 0);
+
+    size_t n{1};
+    // Keep track of the lowest index with a zero
+    size_t n_min{0};
+
+    // Loop over n inputs
+    for (size_t i{0}; i < size; i++)
     {
-        std::cin >> x;
-        coins[i] = x;
-    }
+        std::cin >> n;
+        // Add one to the coins vector at index n.
+        coins[n]++;
 
-    size_t sum{0};
-    // size_t coin_sum{0};
-
-    // std::vector<size_t> lambdas(n, 0);
-    size_t coin_sum{0};
-    // size_t last_coin{0};
-    // size_t last_ind{0};
-    // std::vector<size_t> coins_added;
-    std::vector<size_t> coins_used;
-
-    std::cout << "sum = " << sum << "\n";
-
-    for (size_t i{0}; i < n; i++)
-    {
-        if (coins[i] == sum)
+        // If n = n_min -> coins[n_min] gets modified
+        // -> increase n_min until a new zero index is found.
+        // TODO Check that this is correct and efficient
+        while (coins[n_min] > 0)
         {
-            sum++;
-            break;
+            n_min++;
         }
-        // for (size_t j{i}; j < n; j++)
-        // {
-        // }
     }
-
-    //
-    // while (true)
-    // {
-    //     // for (size_t i{0}; i < n; i++)
-    //     size_t i{0};
-    //     while (i < n)
-    //     {
-    //         for (size_t j{i}; j < n; j++)
-    //         {
-    //             if (coin_sum + coins[j] == sum)
-    //             {
-    //                 sum++;
-    //                 std::cout << "sum = " << sum << "\n";
-    //                 break;
-    //             }
-    //             else
-    //             {
-    //                 // if (coin_sum > sum)
-    //                 // {
-    //                 //     coin_sum -= last_coin;
-    //                 // }
-    //                 // if (coin_sum + coins[i] < sum)
-    //                 // {
-    //                 //     coin_sum += coins[i];
-    //                 //     last_coin = coins[i];
-    //                 // last_ind = i;
-    //                 // i++;
-    //                 // }
-    //             }
-    //         }
-    //
-    //         i++;
-    //         std::cout << "i = " << i << "\n";
-    //     }
-    //     if (coin_sum != sum)
-    //     {
-    //         std::cout << sum << "\n";
-    //         break;
-    //     }
-    // }
 }
